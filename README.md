@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechSupport Hub 🛠️
 
-## Getting Started
+**TechSupport Hub** es una plataforma moderna y centralizada para la gestión de incidencias y reportes de soporte técnico de TI. Permite a los usuarios registrar tickets de soporte técnico con diferentes niveles de prioridad y realizar un seguimiento en tiempo real, mientras que los administradores de TI pueden gestionar los estados de las incidencias y priorizar la cola de soporte de forma eficiente.
 
-First, run the development server:
+## 🚀 Tech Stack
 
+La aplicación está construida sobre las siguientes tecnologías y herramientas modernas:
+
+* **Framework:** [Next.js 16 (App Router)](https://nextjs.org/)
+* **ORM:** [Prisma ORM](https://www.prisma.io/)
+* **Base de Datos:** [PostgreSQL](https://www.postgresql.org/)
+* **Autenticación:** [NextAuth.js](https://next-auth.js.org/)
+* **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/)
+* **Componentes & UI:** [Radix UI](https://www.radix-ui.com/) & [Lucide Icons](https://lucide.dev/)
+* **Validación de Formularios:** [React Hook Form](https://react-hook-form.com/) y [Zod](https://zod.dev/)
+
+---
+
+## 🛠️ Getting Started (Guía de Inicio)
+
+Sigue estos sencillos pasos para configurar y correr el proyecto en tu entorno local tras clonar el repositorio:
+
+### 1. Instalar dependencias
+Asegúrate de instalar los paquetes necesarios ejecutando:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configurar variables de entorno
+Copia el archivo de ejemplo `.env.example` a un nuevo archivo `.env` en la raíz del proyecto:
+```bash
+cp .env.example .env
+```
+Abre el archivo `.env` recién creado y actualiza los campos, especialmente los datos de conexión de la base de datos PostgreSQL (`DATABASE_URL`) con tus credenciales locales.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Sincronizar el esquema de la base de datos
+Usa Prisma para crear las tablas y relaciones correspondientes en tu base de datos local:
+```bash
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Ejecutar el servidor de desarrollo
+Inicia el servidor local de Next.js:
+```bash
+npm run dev
+```
+La aplicación estará disponible en [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🔑 Creación del Primer Usuario Administrador ("ADMIN")
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para acceder al Panel de Administración (`/dashboard/admin`), necesitas una cuenta con el rol `ADMIN`. Dado que el registro público inicial asigna de manera segura el rol `USER` de forma predeterminada por razones de seguridad, sigue estos pasos para configurar tu primer Administrador:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Registra una cuenta:** Ve a la interfaz de registro de la aplicación (`/register`) y crea un usuario normal con tu nombre, correo y contraseña.
+2. **Abre Prisma Studio:** En tu terminal, ejecuta el siguiente comando para abrir el panel de control interactivo de tu base de datos:
+   ```bash
+   npx prisma studio
+   ```
+3. **Modifica el usuario:** 
+   * En la pestaña **User**, localiza el registro que acabas de crear.
+   * Cambia el campo `role` de `USER` a **`ADMIN`**.
+   * Cambia el campo `isApproved` de `false` a **`true`** (los administradores deben estar aprobados para poder iniciar sesión).
+   * Haz clic en **Save changes** en la barra superior de Prisma Studio.
+4. **Listo:** Ahora puedes iniciar sesión con esas credenciales e ingresar al portal administrativo de soporte.
